@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <title>shop</title>
+    
+    <style>
+
+
+         :root {
+        --color: #e29999;
+        --color-2: #ffffff;
+      }
+      /* استایل‌های کلی */
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f3d5d5;
+        color: var(--color-2);
+      }
+      @font-face {
+    font-family: 'iranyekan';
+    src: url(iranyekan-web/IRANYekanWebMedium.eot) format(eot),
+        url(iranyekan-web/IRANYekanWebMedium.ttf) format(ttf),
+        url(iranyekan-web/IRANYekanWebMedium.woff) format(woff);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: iranyekan, sans-serif;
+    font-style: normal;
+
+}
+      a {
+        color: var(--color);
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: white;
+      }
+      /* هدر */
+      header {
+        background-color: #844581;
+        color: var(--color);
+        padding: 30px 20px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 3rem;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+.navbar {
+   
+    padding: 10px 0;
+  
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    position: relative;
+}
+
+.menu li a {
+    color: rgb(244, 244, 244);
+    text-decoration: none;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu li a:hover {
+    border-radius: 5px;
+}
+
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    opacity: 5;
+    min-width: 200px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    right: 0;
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: #fcfcfc;
+    padding: 12px 16px;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background: #818181;
+}
+
+.dropdown-container:hover .dropdown-content {
+    display: block;
+}
+
+ .contact-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 20px;
+        }
+        
+        .contact-icon:hover {
+           
+            transform: scale(1.1);
+        }
+
+      /* انواع عینک*/
+      
+    
+      .category {
+        margin: 20px 20px;   
+        margin-bottom: 40px;
+        padding: 20px;
+        background-color: #844581;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      .category h2 {
+        color: var(--color);
+        border-bottom: 2px solid var(--color);
+        padding-bottom: 10px;
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      .books {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .books .book {
+        background-color: #e5a8a8;
+        border: 1px solid #444;
+        border-radius: 15px;
+        padding: 20px;
+        width: 220px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .books .book:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+      }
+
+      .books .book img {
+        max-width: 100%;
+        border-radius: 10px;
+      }
+
+      .books .book h3 {
+        font-size: 1.3rem;
+        margin: 15px 0;
+        color: var(--color-2);
+      }
+
+      .books .book p {
+        font-size: 1rem;
+        color: #222222;
+      }
+
+      .books .book button {
+        background-color: var(--color);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .books .book button:hover {
+        background-color: #844581;
+      }
+  /* پیشنهادات ویژه*/
+      .special-offers {
+        margin: 20px 20px;
+        margin-bottom: 40px;
+        padding: 20px;
+        background-color: #844581;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      .special-offers h2 {
+        color: var(--color);
+        border-bottom: 2px solid var(--color);
+        padding-bottom: 10px;
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      .special-offers .books {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .special-offers .book {
+        background-color: #e5a8a8;
+        border: 1px solid #444;
+        border-radius: 15px;
+        padding: 20px;
+        width: 250px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .special-offers .book:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+      }
+
+      .special-offers .book img {
+        max-width: 100%;
+        border-radius: 10px;
+      }
+
+      .special-offers .book h3 {
+        font-size: 1.3rem;
+        margin: 15px 0;
+        color: var(--color-2);
+      }
+
+      .special-offers .book p {
+        font-size: 1rem;
+        color: #222222;
+      }
+
+      .special-offers .book button {
+        background-color: var(--color);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .special-offers .book button:hover {
+        background-color: #844581;
+      }
+      .contact {
+        display: flex;
+        margin: 10px;
+        gap: 20px;
+      }
+/* مجله عیک  */
+      .best-sellers {
+        margin: 20px 20px;
+        margin-bottom: 40px;
+        padding: 20px;
+        background-color: #844581;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      }
+
+      .best-sellers h2 {
+        color: var(--color);
+        border-bottom: 2px solid var(--color);
+        padding-bottom: 10px;
+        font-size: 2rem;
+        text-align: center;
+      }
+
+      .slider {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        padding: 20px 0;
+      
+      }
+
+      .slider .book {
+        background-color: #e5a8a8;
+        border: 1px solid #444;
+        border-radius: 15px;
+        padding: 30px;
+        height: 220;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .slider .book:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+      }
+
+      .slider .book img {
+        max-width: 100%;
+        border-radius: 10px;
+      }
+
+      .slider .book h3 {
+        font-size: 1.3rem;
+        margin: 15px 0;
+        color: var(--color-2);
+      }
+
+      .slider .book p {
+        font-size: 1rem;
+        color: #191919;
+      }
+
+      .slider .book button {
+        background-color: var(--color);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+
+      .slider .book button:hover {
+        background-color: #844581;
+      }
+      
+.simple-footer {
+  background-color: #844581;
+  color: #ecf0f1;
+  padding: 40px 0 20px;
+  font-family: 'IRANSans', Tahoma, sans-serif;
+  direction: rtl;
+   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 250px;
+  margin-bottom: 20px;
+  padding: 0 15px;
+}
+
+.footer-section h4 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #e29999;
+  border-bottom: 2px solid #e29999;
+  padding-bottom: 5px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: #bdc3c7;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: #f39c12;
+}
+
+.footer-section p {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  color: #bdc3c7;
+  font-size: 20px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #f39c12;
+}
+
+
+@media (max-width: 768px) {
+  .footer-section {
+    flex: 100%;
+    text-align: center;
+  }
+  
+  .social-icons {
+    justify-content: center;
+  }
+}
+    </style>
+</head>
+<body>
+    <header>
+      <h1>فروشگاه عینک پریا</h1>
+      <hr />
+      <nav class="navbar">
+        <ul class="menu">
+           <li><a href="index.html">صفحه اصلی</a></li>
+             <li class="dropdown-container">
+                <a href="shop.html">فروشگاه<i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="#Glasses"><i></i> انواع عینک</a>
+                    <a href="#Special offers"><i></i> پیشنهادات ویژه</a>
+                    <a href="#Magazine"><i></i> مجله عینک</a>
+                </div>
+            </li>
+            <li><a href="form.html">تماس با ما</a></li>
+             <li><a href="about us.html">درباره ما</a></li>
+        </ul>
+    </nav>
+     
+    </header>
+         <main>
+ <!-- انواع عینک ها -->
+            <section class="category" id="Glasses">
+        <h2>انواع عینک </h2>
+        <div class="books">
+          <div class="book">
+            <img src="image/Glasses-1.jpg"
+              alt="picture"
+            />
+            <h3> </h3>
+            <p>قیمت: 420,000 تومان</p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+
+          <div class="book">
+            <img src="image/افتابی گربه ای2.jpg"
+              alt="picture"
+            />
+            <h3> </h3>
+            <p>قیمت: 480,000 تومان</p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+
+          <div class="book">
+            <img src="image/square-glasses-1.jpg"
+              alt="picture"
+            />
+            <h3></h3>
+            <p>قیمت: 335,000 تومان</p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+
+          <div class="book">
+            <img src="image/عینک میرور.jpg"
+              alt="picture"
+            />
+            <h3> </h3>
+            <p>قیمت: 198,000 تومان</p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+
+        </div>
+      </section>
+             
+      <!-- بخش پیشنهادات ویژه -->
+      <section class="special-offers" id="Special offers">
+        <h2>پیشنهادات ویژه</h2>
+        <div class="books">
+          <div class="book">
+            <img src="image/طبی گربه ای 2.jpg"
+              alt="picture"
+            />
+            <h3> </h3>
+            <p>قیمت: <strong>270,000 تومان</strong> </p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+          <div class="book">
+            <img src="image/عینک ویفرر.jpg"
+              alt="picture"
+            />
+            <h3>  </h3>
+            <p>قیمت: <dstrongel>298,000 تومان</dstrongel> </p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+          <div class="book">
+            <img src="image/افتابی5.jpg"
+              alt="picture"
+            />
+            <h3> </h3>
+           
+            <p>قیمت: <strong>400,000 تومان</strong></p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+          <div class="book">
+            <img src="image/طبی13.jpg"
+              alt="picture"
+            />
+            <h3>  </h3>
+            <p>قیمت: 280,000 تومان</p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+          <div class="book">
+            <img src="image/Circular-sunglasses-1.jpg"              
+               alt="picture"
+            />
+            <h3> </h3>
+            <p>قیمت: 300,000 تومان </p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+          <div class="book">
+            <img src="image/طبی5.jpg"
+              alt="picture"
+            />
+            <h3> </h3>
+           
+            <p>قیمت: 298,000 تومان </p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+          <div class="book">
+            <img src="image/bcd1523f78366fa966a2cccde8c35be7.jpg"
+              alt="picture"
+            />
+            <h3> </h3>
+            
+            <p>قیمت:310,000 تومان</p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+          <div class="book">
+            <img src="image/طبی1.jpg"
+              alt="picture"
+            />
+            <h3></h3>
+           
+            <p>قیمت:  380,000 تومان</p>
+            <button>افزودن به سبد خرید</button>
+          </div>
+        </div>
+      </section>
+
+       <!-- مجله عینک-->
+        <section class="best-sellers" id="Magazine">
+        <h2>مجله عینک </h2>
+        <div class="slider">
+             <div class="book">
+            <img src="image/مجله عینک1.webp"
+              alt="picture"
+            />
+            <h3>انتخاب بین عینک یا لنز: کدام بهتر است؟</h3>
+            <p>انتخاب بین عینک یا لنز تماسی بستگی به <نیازهای شخصی> شما دارد. افرادی که نیاز به راحتی و <سبک زندگی فعال> دارند، ممکن است از لنزهای تماسی استفاده کنند، در حالی که افرادی که به دنبال یک راه‌حل <طولانی‌مدت و کم‌هزینه> هستند، عینک را ترجیح خواهند داد. بسیاری از افراد حتی از هر دو استفاده می‌کنند، به این صورت که در محیط‌های خاص از لنز و در شرایط دیگر از عینک بهره می‌برند.</p>
+            <p></p>
+         
+          </div>
+          <div class="book">
+            <img src="image/مجله عینک2.webp"
+              alt="picture"
+            />
+            <h3> مزایای استفاده از عینک بلوکات:</h3>
+            <p>  1.    کاهش خستگی چشم: عینک‌های بلوکات با فیلتر کردن نور آبی به کاهش خستگی چشم کمک می‌کنند.</p>
+   <p> 2.    محافظت از سلامت چشم: استفاده از عینک بلوکات می‌تواند از آسیب‌های بلندمدت به شبکیه چشم جلوگیری کند.</p>
+   <p> 3.    بهبود کیفیت خواب: جلوگیری از نور آبی در ساعات پایانی روز به بهبود کیفیت خواب کمک می‌کند.</p>
+   <p> 4.    افزایش تمرکز و کارایی: با کاهش خستگی و خشکی چشم، تمرکز و بهره‌وری افزایش می‌یابد.</p>
+            
+          </div>
+          <div class="book">
+            <img src="image/مجله عینک3.webp"
+              alt="picture"
+            />
+            <h3>نکات مهم در رابطه با استفاده از عینک افتابی :</h3>
+            <p>نور خورشید می‌تواند بسیار شدید باشد و باعث خیرگی و کاهش دید شود. عینک آفتابی، به ویژه آنهایی که دارای لنزهای پلاریزه هستند، در کاهش درخشندگی نور خورشید نقش مهمی دارند و به شما کمک می‌کنند تا دیدی واضح‌تر و راحت‌تر داشته باشید.
+ </p>
+          </div>
+         
+        </div>
+      </section>
+         </main>
+
+<footer class="simple-footer">
+  <div class="footer-content">
+     <div class="footer-section">
+      <h4> درباره ما</h4>
+      <p>سایت فروشگاه عینک پریا</p>
+  </div>
+    <div class="footer-section">
+      <h4>دسترسی سریع</h4>
+      <ul>
+        <li><a href="index.html">صفحه اصلی</a></li>
+        <li><a href="shop.html">فروشگاه</a></li>
+        <li><a href="about us.html">درباره ما</a></li>
+        <li><a href="form.html">تماس با ما</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h4>تماس با ما</h4>
+      <p>آدرس: ایلام</p>
+      <p>تلفن: 0993000</p>
+      <p>ایمیل: parya@gmail.com</p>
+    </div>
+    
+    <div class="footer-section">
+      <h4>شبکه‌های اجتماعی</h4>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
